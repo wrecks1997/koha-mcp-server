@@ -80,6 +80,7 @@ describe("KohaClient", () => {
 
       const url = mockFetch.mock.calls[0][0] as string;
       expect(url).toContain("_per_page=5");
+      expect(url).toContain("-or");
     });
 
     it("throws on auth failure", async () => {

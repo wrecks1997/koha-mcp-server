@@ -55,7 +55,12 @@ export class KohaClient {
       case "isbn":
         return JSON.stringify({ isbn: encoded });
       case "subject":
-        return JSON.stringify({ "biblioitem.agerestriction": { like: `%${encoded}%` } });
+        return JSON.stringify({
+          "-or": [
+            { title: { like: `%${encoded}%` } },
+            { author: { like: `%${encoded}%` } },
+          ],
+        });
       case "keyword":
       default:
         return JSON.stringify({
